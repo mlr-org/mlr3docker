@@ -49,6 +49,7 @@ pak::pak(c(
     "mlr3learners",
     "BART",
     "PlantedML/randomPlantedForest",
+    "JingyuHe/XBART",
     "mlr3extralearners"), dependencies = TRUE, ask = FALSE)
 if (Sys.info()[["machine"]] == "x86_64") torch::install_torch()
 EOF
