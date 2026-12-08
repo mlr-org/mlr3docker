@@ -23,7 +23,10 @@ RUN printf '%s\n' \
     >> /usr/lib/R/etc/Rprofile.site
 
 # R system deps for the mlr3 package set (libssl/libcurl already in yolobox).
+# ccache and libgsl-dev are required for XBART (hardcoded in its Makevars, not declared in DESCRIPTION).
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    ccache \
+    libgsl-dev \
     libxml2-dev \
     libgit2-dev \
     libfontconfig1-dev \

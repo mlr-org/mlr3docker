@@ -7,9 +7,12 @@ LABEL org.opencontainers.image.licenses="GPL-3.0-or-later" \
 # system dependencies for R packages are installed with pak::pak()
 # libcurl4-openssl-dev is required for pak
 # curl is required for installing polars
+# ccache and libgsl-dev are required for XBART (hardcoded in its Makevars, not declared in DESCRIPTION)
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    ccache \
     curl \
     libcurl4-openssl-dev \
+    libgsl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # install rust for polars
