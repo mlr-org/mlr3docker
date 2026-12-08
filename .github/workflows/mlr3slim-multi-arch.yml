@@ -9,7 +9,7 @@ on:
     - cron: "0 3 * * 0"
 
 concurrency:
-  group: mlr3slim-multi-arch
+  group: mlr3slim-multi-arch-${{ github.ref }}
   cancel-in-progress: true
 
 env:

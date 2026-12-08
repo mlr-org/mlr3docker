@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: mlr3book-amd64
+  group: mlr3book-amd64-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
