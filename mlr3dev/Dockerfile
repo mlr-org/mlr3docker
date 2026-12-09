@@ -89,7 +89,7 @@ EOF
 
 # Install R dev packages.
 # GitHub install is done via remotes instead of pak because pak's bundled R6 lazy-load DB is corrupt in this base image and fails when building source packages.
-RUN Rscript -e 'pak::pak(c("devtools", "usethis", "lintr", "styler", "rcmdcheck", "covr", "pkgdown", "languageserver", "quarto"), ask = FALSE)' \
+RUN Rscript -e 'pak::pak(c("devtools", "usethis", "lintr", "styler", "rcmdcheck", "covr", "pkgdown", "languageserver", "quarto", "bench", "microbenchmark"), ask = FALSE)' \
     && Rscript -e 'remotes::install_github("mlr-org/mlr3pkgdowntemplate", upgrade = "never")'
 
 # Install air (R formatter from Posit).
