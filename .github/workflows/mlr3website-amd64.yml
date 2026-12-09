@@ -10,7 +10,7 @@ on:
     - cron: "0 3 * * 0"
 
 concurrency:
-  group: mlr3website-amd64
+  group: mlr3website-amd64-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
